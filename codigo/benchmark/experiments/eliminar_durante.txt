@@ -1,0 +1,10 @@
+mm_TAME.mat      mu0=   2 | iters   6 vs   6 (1a elim it None, 0 antes de converger) | elim    2 vs    2 | err 0 vs 0 | k1conv 5.0e+00 vs 5.0e+00 | k1fin 5.0e+00 vs 5.0e+00 | f 0 vs 0 | kkt 0e+00 vs 0e+00 (1s)
+mm_HS21.mat      mu0=   4 | iters  11 vs  11 (1a elim it None, 0 antes de converger) | elim    4 vs    4 | err 0 vs 0 | k1conv 7.5e+01 vs 7.5e+01 | k1fin 7.5e+01 vs 7.5e+01 | f 0.04 vs 0.04 | kkt 1e-17 vs 1e-17 (1s)
+mm_HS35.mat      mu0=   3 | iters   7 vs   7 (1a elim it 6, 1 antes de converger) | elim    3 vs    3 | err 0 vs 0 | k1conv 7.8e+01 vs 7.8e+01 | k1fin 7.8e+01 vs 7.8e+01 | f -8.888888889 vs -8.888888889 | kkt 9e-16 vs 9e-16 (2s)
+mm_HS53.mat      mu0=  10 | iters   8 vs   8 (1a elim it None, 0 antes de converger) | elim   10 vs   10 | err 0 vs 0 | k1conv 1.3e+02 vs 1.3e+02 | k1fin 1.3e+02 vs 1.3e+02 | f -1.906976744 vs -1.906976744 | kkt 4e-16 vs 4e-16 (1s)
+mm_DUAL1.mat     mu0= 147 | iters  15 vs  15 (1a elim it 9, 137 antes de converger) | elim  140 vs  140 | err 0 vs 0 | k1conv 1.3e+12 vs 2.3e+12 | k1fin 7.9e+19 vs 9.8e+19 | f 0.03501296573 vs 0.03501296573 | kkt 3e-14 vs 3e-14 (4s)
+mm_DUAL2.mat     mu0= 188 | iters  13 vs  13 (1a elim it 9, 176 antes de converger) | elim  185 vs  185 | err 0 vs 0 | k1conv 8.7e+11 vs 1.4e+12 | k1fin 3.7e+21 vs 5.5e+21 | f 0.03373367612 vs 0.03373367612 | kkt 9e-16 vs 2e-15 (4s)
+mm_DUAL3.mat     mu0= 205 | iters  14 vs  15 (1a elim it 9, 202 antes de converger) | elim  202 vs  205 | err 0 vs 0 | k1conv 1.4e+12 vs 8.2e+11 | k1fin 1.8e+18 vs 6.4e+18 | f 0.1357558369 vs 0.1357558369 | kkt 7e-11 vs 2e-11 (3s)
+mm_DUAL4.mat     mu0= 136 | iters  12 vs  12 (1a elim it 7, 136 antes de converger) | elim  136 vs  136 | err 0 vs 0 | k1conv 1.3e+10 vs 1.3e+10 | k1fin 1.7e+17 vs 1.8e+17 | f 0.7460908418 vs 0.7460908418 | kkt 1e-14 vs 1e-14 (1s)
+mm_QPCBLEND.mat  mu0=  67 | iters  22 vs  24 (1a elim it 14, 57 antes de converger) | elim   50 vs   62 | err 0 vs 0 | k1conv 1.8e+11 vs 1.0e+12 | k1fin 1.9e+17 vs 5.1e+18 | f -0.007842542943 vs -0.007842543074 | kkt 1e-10 vs 3e-13 (2s)
+DONE

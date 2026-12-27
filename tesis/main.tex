@@ -1,0 +1,119 @@
+\documentclass[11pt, oneside, headings=twolinechapter]{scrreprt}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}  % permite dividir palabras con acentos
+\usepackage{lmodern}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1.5em}  % evita líneas que se salen del margen
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\let\origvline\vline
+\usepackage{paperHeaderSpaces}   % formato ITAM: papel, márgenes, encabezados, interlineado
+% paperHeaderSpaces redefine \vline (rompe las | de tabular/array). Se restaura y el encabezado usa \ITAMvline.
+\let\ITAMvline\vline
+\let\vline\origvline
+\ihead*{\hfill\footnotesize\textit{\color{white}M}\ITAMvline\makebox[\measten][r]{\textit{\thepage}}\hspace*{-\measten}\hspace*{-2.5ex}}
+\ihead{\hfill\footnotesize\textit{\leftmark}\ITAMvline\makebox[\measten][r]{\textit{\thepage}}\hspace*{-\measten}\hspace*{-2.5ex}}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% ── matemáticas ──
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{amsbsy}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\setlength{\jot}{4pt}
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Teorema}[chapter]
+\newtheorem{corollary}[theorem]{Corolario}
+\newtheorem{lemma}[theorem]{Lema}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definición}
+\newtheorem{example}{Ejemplo}[chapter]
+\spanishdecimal{.}
+
+% ── tablas, figuras, algoritmos ──
+\usepackage[dvipsnames]{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{rotating} % sidewaystable para las tablas anchas
+\usepackage{graphicx}
+\graphicspath{{imgs/}}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{skip=8pt}
+\usepackage{algorithm}
+\usepackage{algcompatible}
+% Separación mínima entre renglones con fracciones o matrices en los algoritmos
+\usepackage{etoolbox}
+\AtBeginEnvironment{algorithmic}{\setlength{\lineskip}{5pt}\setlength{\lineskiplimit}{5pt}}
+% algoritmos en español
+\floatname{algorithm}{Algoritmo}
+\algrenewcommand\algorithmicrequire{\textbf{Entrada:}}
+\algrenewcommand\algorithmicensure{\textbf{Salida:}}
+\algrenewcommand\algorithmicwhile{\textbf{mientras}}
+\algrenewcommand\algorithmicdo{\textbf{hacer}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{entonces}}
+\algrenewcommand\algorithmicelse{\textbf{si no}}
+\algrenewcommand\algorithmicfor{\textbf{para}}
+\algrenewcommand\algorithmicend{\textbf{fin}}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage{comment}
+\usepackage{url}
+
+% ── colores y macros propias ──
+\definecolor{Resalte}{HTML}{B03A2E}
+\definecolor{ResalteBg}{HTML}{F6DAD5}
+\definecolor{ResalteCruce}{HTML}{EDB3A7}
+\definecolor{Propuesta}{HTML}{1F4E9C}
+\definecolor{Iterado}{HTML}{2E7D4F}
+\newcommand{\resalta}[1]{{\setlength{\fboxsep}{1.6pt}\colorbox{ResalteBg}{$#1$}}}
+\newcommand{\cruce}[1]{{\setlength{\fboxsep}{1.6pt}\colorbox{ResalteCruce}{$#1$}}}
+\newcommand{\hldig}[1]{{\setlength{\fboxsep}{0.5pt}\colorbox{yellow!40}{$#1$}}}
+% Marcas de revisión: borrar al terminar.
+\newcommand{\nuevo}[1]{\textcolor{blue}{#1}}
+\definecolor{Rosa}{HTML}{D6337F}  % borradores
+\newcommand{\falta}[1]{{\color{red}\footnotesize\textsf{[FALTA: #1]}}}
+\newcommand{\nota}[1]{{\color{orange}\footnotesize\textsf{[NOTA: #1]}}}
+
+\usepackage[linktoc=all]{hyperref}
+\definecolor{miAzul}{RGB}{13, 33, 161}
+\definecolor{miVerde}{RGB}{65, 123, 90}
+\hypersetup{colorlinks=true, linkcolor=miVerde, urlcolor=miAzul, citecolor=miAzul}
+
+\begin{document}
+	\input{pagTitle}
+	\input{pagDeclaration}
+
+	\pagenumbering{Roman}
+	\input{Chapters/dedicatoria}
+	\chapter*{Agradecimientos}
+	\markboth{Agradecimientos}{Agradecimientos}
+	\input{Chapters/agradecimientos}
+	\clearpage
+	\chapter*{Resumen}
+	\markboth{Resumen}{Resumen}
+	\input{Chapters/resumen}
+	\clearpage
+	\setcounter{tocdepth}{2}
+	{\hypersetup{linkcolor=black}\tableofcontents}
+	\cleardoublepage
+	\pagenumbering{arabic}
+
+	\include{Chapters/intro}
+	\include{Chapters/kkt_ipm}
+	\include{Chapters/condicionamiento}
+	\include{Chapters/resultados}
+	\include{Chapters/conclusiones}
+	\appendix
+	\include{Chapters/apendices}
+	\include{Chapters/glosario}
+
+	\bibliographystyle{alpha}
+	\bibliography{bibliography}
+\end{document}

@@ -1,0 +1,59 @@
+% !TEX root = ../main.tex
+\chapter*{Glosario de notación}
+\phantomsection\label{app:glosario}
+\addcontentsline{toc}{chapter}{Glosario de notación}
+% Cada entrada: símbolo y significado, con sangría francesa.
+\newcommand{\glosa}[2]{\par\noindent\hangindent=4.8em\hangafter=1\makebox[4.8em][l]{#1}#2\par}
+\setlength{\parskip}{0.3em}
+
+\textbf{Datos del problema} (Sección~\ref{sec:kkt}, problema \eqref{P1})
+
+\glosa{$n, m, p$}{Número de variables, de restricciones de igualdad y de restricciones de desigualdad, respectivamente, con $m \le n$.}
+\glosa{$Q, c$}{Matriz $Q \in \mathbb{R}^{n \times n}$ simétrica y definida positiva ($Q \succ 0$, Definición~\ref{def:definida_positiva}) y vector $c \in \mathbb{R}^n$ de la función objetivo $f(x) = \frac{1}{2}x^T Q x + c^T x$.}
+\glosa{$A, b$}{Datos de las restricciones de igualdad $Ax - b = \mathbf{0}_m$, con $\operatorname{rank}(A) = m$.}
+\glosa{$F, d$}{Datos de las restricciones de desigualdad $Fx - d \ge \mathbf{0}_p$.}
+\glosa{$\mathcal{A}(x)$}{Conjunto de restricciones de desigualdad activas en $x$: aquellas con $g_i(x) = 0$. Una restricción es \emph{inactiva} si $g_i(x) > 0$.}
+
+\medskip
+\textbf{Variables del sistema KKT} (Sección~\ref{sec:kkt})
+
+\glosa{$x, \lambda, \mu, z$}{Variable primal $x \in \mathbb{R}^n$, multiplicadores $\lambda \in \mathbb{R}^m$ de las restricciones de igualdad, multiplicadores $\mu \ge \mathbf{0}_p$ de las de desigualdad y holguras $z = Fx - d \ge \mathbf{0}_p$.}
+\glosa{$e$}{Vector de unos, $e = (1,\dots,1)^T \in \mathbb{R}^p$.}
+\glosa{$e_i$}{$i$-ésimo vector canónico, la $i$-ésima columna de la identidad.}
+\glosa{$D_\mu, D_z$}{Matrices diagonales $D_\mu = \operatorname{diag}(\mu)$ y $D_z = \operatorname{diag}(z)$, en $\mathbb{R}^{p \times p}$.}
+
+\medskip
+\textbf{Método de puntos interiores} (Sección~\ref{sec:ipm} y Algoritmo~\ref{alg:primal_dual})
+
+\glosa{$\tau$}{Parámetro de perturbación: sustituye la complementariedad $\mu_i z_i = 0$ por $\mu_i z_i = \tau$, con $\tau > 0$.}
+\glosa{$M_c$}{Medida de complementariedad, $M_c = \frac{\mu^T z}{p}$.}
+\glosa{$\sigma$}{Factor de reducción, $\sigma \in (0,1)$, con $\tau = \sigma M_c$. En inglés, \emph{centering parameter} \cite[\S14.1]{NocedalWright2006}.}
+\glosa{$N$}{Sistema KKT perturbado, $N(x,\lambda,\mu,z) = \mathbf{0}$, cuya raíz persigue el método de Newton \eqref{eq:newton_system}.}
+\glosa{$\delta$}{Dirección de Newton, $\delta = (\delta_x, \delta_\lambda, \delta_\mu, \delta_z)$. Escribimos $\delta_{z_i}$ para la componente $i$ de $\delta_z$.}
+\glosa{$\alpha$}{Longitud de paso, $\alpha \in (0,1]$, con $\alpha = \min\{\alpha_\mu, \alpha_z\}$ (Sección~\ref{sec:paso}).}
+\glosa{$\varepsilon_{\text{tol}}$}{Tolerancia de paro, $\|N(x,\lambda,\mu,z)\|_\infty < \varepsilon_{\text{tol}}$. Vale $10^{-7}$ en los problemas de Maros-Meszaros y Hock-Schittkowski y $10^{-6}$ en los de NETLIB.}
+\glosa{$(k)$}{Superíndice que indica el valor de una cantidad en la iteración $k$, como en $\mu_i^{(k)}$. Cuando no hay ambigüedad lo omitimos, y escribimos $^+$ para el iterado siguiente, como en $\mu^+$.}
+
+\medskip
+\textbf{Sistema lineal} (Secciones~\ref{sec:reduccion} y~\ref{subsec:eliminacion_K})
+
+\glosa{$K$}{Matriz del sistema KKT reducido \eqref{eq:KKT_reduced}, de dimensión $n+m+p$, simétrica e indefinida. Es no singular en todo iterado estrictamente factible (Lema~\ref{lem:K_nonsingular}).}
+\glosa{$L$}{Lado derecho de residuales del mismo sistema, de modo que cada iteración resuelve $K\delta = -L$.}
+\glosa{$S$}{Matriz de selección: la identidad $I_{n+m+p}$ sin las filas correspondientes a las restricciones eliminadas.}
+\glosa{$\widehat{K}, \widehat{L}$}{Sistema recortado, es decir, $K$ y $L$ sin las filas y columnas de las restricciones en $\mathcal{E}$, $\widehat{K} = S K S^T$ y $\widehat{L} = S L$.}
+\glosa{$\widehat{\delta}$}{Solución de $\widehat{K}\widehat{\delta} = -\widehat{L}$. La dirección completa se recupera como $\delta = S^T \widehat{\delta}$, que coloca un cero en las componentes eliminadas.}
+\glosa{$\mathcal{E}$}{Conjunto de índices $i \in \{1,\dots,p\}$ cuyas filas y columnas se eliminan de $K$.}
+
+\medskip
+\textbf{Condicionamiento} (Secciones~\ref{sec:num_condicion} y~\ref{subsec:espectro})
+
+\glosa{$\kappa(A)$}{Número de condición, $\kappa(A) = \|A\|\,\|A^{-1}\| \ge 1$ (Definición~\ref{def:num_condicion}). Escribimos $\kappa_1$, $\kappa_2$ o $\kappa_\infty$ según la norma. En los resultados usamos $\kappa_1$.}
+\glosa{$\varepsilon_{\text{maq}}$}{Precisión de máquina; en doble precisión, $\varepsilon_{\text{maq}} = 2^{-53} \approx 1.1 \times 10^{-16}$.}
+
+\medskip
+\textbf{Criterios de detección de $\mu_i \to 0$} (Tabla~\ref{tab:detection_criteria})
+
+\glosa{$\frac{\Delta z_i}{z_i}$}{\emph{Cambio porcentual} de la holgura $z_i$ entre dos iterados consecutivos (criterio~1).}
+\glosa{$T_i^{(k)}$}{Indicador de Tapia, $T_i^{(k)} = \frac{\mu_i^{(k)}}{\mu_i^{(k-1)}}$ \cite{elbakry1994}.}
+\glosa{$w, w_{\min}$}{Ventana de estabilidad: una restricción se elimina solo si cumplió los cinco criterios en al menos $w_{\min}$ de las últimas $w$ iteraciones. En la implementación, $(w, w_{\min}) = (4,2)$.}
+\glosa{$k_{\text{extra}}$}{Número de iteraciones adicionales con $\widehat{K}$ tras la convergencia con $K$. En la implementación, $k_{\text{extra}} = 5$.}

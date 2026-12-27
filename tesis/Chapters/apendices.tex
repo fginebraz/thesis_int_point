@@ -1,0 +1,514 @@
+% !TEX root = ../main.tex
+\chapter{Resultados auxiliares}
+
+\section{Definiciones auxiliares}\label{app:definiciones}
+
+Reunimos aquí, en el orden en que aparecen en el texto, algunas definiciones que usamos sin detenernos en ellas.
+
+Reproducimos la Definición~7.62 de Sheldon Axler~\cite{Axler2024}, restringida
+al caso real.
+
+\begin{definition}[Matriz definida positiva]\label{def:definida_positiva}
+Una matriz $B \in \mathbb{R}^{n \times n}$ es \emph{definida positiva} si $B^T = B$ y
+$x^T B\, x > 0$ para todo $x \in \mathbb{R}^n$ no nulo. Escribimos entonces $B \succ 0$.
+\end{definition}
+
+Es la noción que se exige sobre la matriz $Q$ al plantear el problema \eqref{P1}, y la
+que se emplea después en la demostración del Lema~\ref{lem:K_nonsingular}.
+
+Reproducimos también la definición de matriz Jacobiana de Nocedal y Wright~\cite[Apéndice~A.2, p.~627]{NocedalWright2006}.
+
+\begin{definition}[Matriz Jacobiana]\label{def:jacobiana}
+Sea $N: \mathbb{R}^s \to \mathbb{R}^s$ continuamente diferenciable. Su \emph{matriz Jacobiana} en $u$ es $J_N(u) \in \mathbb{R}^{s \times s}$, cuya entrada $(k, l)$ es
+\[
+[J_N(u)]_{kl} = \frac{\partial N_k}{\partial u_l}(u).
+\]
+Es decir, la fila~$k$ de $J_N(u)$ es el gradiente de la componente~$N_k$, transpuesto.
+\end{definition}
+
+Es la matriz que aparece en la linealización \eqref{eq:taylor_vector_jacobian} de~$N$ y en el sistema de Newton \eqref{eq:newton_system}.
+
+La definición de matriz singular es la de Trefethen y Bau~\cite[Lecture~1]{TrefethenBau1997}.
+
+\begin{definition}[Matriz singular]\label{def:singular}
+Una matriz cuadrada $A \in \mathbb{R}^{N \times N}$ es \emph{no singular} (o \emph{invertible}) si tiene rango completo, $\operatorname{rank}(A) = N$; en caso contrario, es \emph{singular}.
+\end{definition}
+
+Las siguientes condiciones son equivalentes a que $A$ sea no singular~\cite[Teorema~1.3]{TrefethenBau1997}:
+\begin{enumerate}
+    \item[(a)] $A$ tiene inversa $A^{-1}$;
+    \item[(b)] $\operatorname{rank}(A) = N$;
+    \item[(c)] $Ax = \mathbf{0}$ solo tiene la solución $x = \mathbf{0}$;
+    \item[(d)] $0$ no es valor propio de $A$;
+    \item[(e)] $0$ no es valor singular de $A$;
+    \item[(f)] $\det(A) \neq 0$.
+\end{enumerate}
+Las condiciones (d) y (e) son las que usamos en el Capítulo~\ref{cap:condicionamiento}: $K$ se acerca a ser singular cuando uno de sus valores propios se acerca a cero.
+
+Por último, reproducimos la Definición~1.3.2 de Stephen Abbott~\cite{Abbott2015}.
+
+\begin{definition}[Supremo]\label{def:supremo}
+Un número real $s$ es la \emph{mínima cota superior} de un conjunto
+$A \subseteq \mathbb{R}$ si cumple los dos criterios siguientes:
+\begin{enumerate}
+    \item[(i)] $s$ es una cota superior de $A$;
+    \item[(ii)] si $b$ es cualquier cota superior de $A$, entonces $s \le b$.
+\end{enumerate}
+La mínima cota superior recibe también, con frecuencia, el nombre de \emph{supremo} del
+conjunto $A$, y se escribe $s = \sup A$.
+\end{definition}
+
+Este supremo es el que aparece en la definición de norma inducida \eqref{eq:norma_inducida}.
+
+\section{Convergencia del método de Newton aplicado a \texorpdfstring{$N$}{N}}\label{app:convergencia}
+
+En la Sección~\ref{sec:ipm} resolvemos $N(u) = \mathbf{0}$, con $u = (x,\lambda,\mu,z) \in \mathbb{R}^s$ y $s = n+m+2p$, mediante el método de Newton. Aquí mostramos que, para un $\tau > 0$ fijo, el método converge localmente y de forma cuadrática. Para ello usamos el resultado clásico de Nocedal y Wright, que reproducimos en nuestra notación.
+
+\begin{theorem}[{\cite[Teorema~11.2]{NocedalWright2006}}]\label{thm:newton_local}
+Sea $r: \mathcal{D} \to \mathbb{R}^s$ continuamente diferenciable en un conjunto abierto y convexo $\mathcal{D} \subset \mathbb{R}^s$, y sea $u^* \in \mathcal{D}$ una raíz de $r$ cuyo Jacobiano $J(u^*)$ es no singular. Si $u_k$ está suficientemente cerca de $u^*$, la sucesión generada por el método de Newton converge a $u^*$ de forma Q-superlineal. Si además $J$ es Lipschitz continuo en una vecindad de $u^*$, la convergencia es Q-cuadrática:
+\[
+\|u_{k+1} - u^*\| = \mathcal{O}\!\left(\|u_k - u^*\|^2\right).
+\]
+\end{theorem}
+
+Para aplicarlo a $N$ hay que verificar tres cosas: que $N$ es continuamente diferenciable, que $J_N$ es no singular en la raíz y que $J_N$ es Lipschitz continuo. La primera es inmediata. En \eqref{eq:N_def}, los tres primeros bloques de $N$ son funciones afines de $u$, y el cuarto, $\mu_i z_i - \tau$, es un polinomio de grado dos. Todas las componentes de $N$ son polinomios, así que $N$ es infinitamente diferenciable en todo $\mathbb{R}^s$. Las otras dos son los lemas siguientes.
+
+\begin{lemma}[No singularidad de $J_N$]\label{lem:JN_nonsingular}
+Supongamos $Q \succ 0$ y $\operatorname{rank}(A) = m$. Entonces, en todo punto
+$u = (x,\lambda,\mu,z)$ con $\mu > \mathbf{0}_p$ y $z > \mathbf{0}_p$, la matriz
+$J_N(u)$ definida en \eqref{eq:newton_system} es no singular.
+\end{lemma}
+
+\begin{proof}
+Basta probar que $J_N\,w = \mathbf{0}$ implica $w = \mathbf{0}$, donde
+$w = (\delta_x, \delta_\lambda, \delta_\mu, \delta_z)$. Expandiendo por bloques según
+\eqref{eq:newton_system}, el sistema homogéneo es
+\begin{align}
+Q\,\delta_x - A^T \delta_\lambda - F^T \delta_\mu &= \mathbf{0}, \label{eq:JN1}\\
+-A\,\delta_x &= \mathbf{0}, \label{eq:JN2}\\
+-F\,\delta_x + \delta_z &= \mathbf{0}, \label{eq:JN3}\\
+D_z\,\delta_\mu + D_\mu\,\delta_z &= \mathbf{0}. \label{eq:JN4}
+\end{align}
+
+De \eqref{eq:JN3} se obtiene $\delta_z = F\,\delta_x$. Sustituyendo en \eqref{eq:JN4} y
+despejando $\delta_\mu$, lo cual es posible por ser $D_z \succ 0$ invertible cuando
+$z > \mathbf{0}_p$,
+\[
+\delta_\mu = -\,D_z^{-1} D_\mu F\,\delta_x.
+\]
+Sustituyendo esta expresión en \eqref{eq:JN1} resulta
+\[
+\bigl(Q + F^T D_z^{-1} D_\mu F\bigr)\,\delta_x = A^T \delta_\lambda .
+\]
+Definimos $G := Q + F^T D_z^{-1} D_\mu F$. Como $\mu > \mathbf{0}_p$ y
+$z > \mathbf{0}_p$, la matriz diagonal $D_z^{-1} D_\mu$ es definida positiva, de modo
+que $F^T D_z^{-1} D_\mu F$ es simétrica semidefinida positiva; sumada a $Q \succ 0$ se
+obtiene $G \succ 0$. Multiplicando por $\delta_x^T$ y usando $A\,\delta_x = \mathbf{0}$
+de \eqref{eq:JN2},
+\[
+\delta_x^T G\,\delta_x = \delta_x^T A^T \delta_\lambda = (A\,\delta_x)^T \delta_\lambda = 0,
+\]
+y como $G \succ 0$, necesariamente $\delta_x = \mathbf{0}$.
+
+De aquí, $\delta_z = F\,\delta_x = \mathbf{0}$ y
+$\delta_\mu = -D_z^{-1} D_\mu F\,\delta_x = \mathbf{0}$. La ecuación \eqref{eq:JN1} se
+reduce entonces a $A^T \delta_\lambda = \mathbf{0}$; como $\operatorname{rank}(A) = m$,
+las columnas de $A^T$ son linealmente independientes y $\delta_\lambda = \mathbf{0}$.
+Por tanto $w = \mathbf{0}$ y $J_N$ es no singular.
+\end{proof}
+
+\begin{lemma}[Continuidad Lipschitz de $J_N$]\label{lem:JN_lipschitz}
+Para todos $u, u' \in \mathbb{R}^s$,
+\[
+\|J_N(u) - J_N(u')\|_\infty \le 2\,\|u - u'\|_\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+Escribamos $u = (x,\lambda,\mu,z)$ y $u' = (x',\lambda',\mu',z')$. En \eqref{eq:newton_system}, los únicos bloques de $J_N$ que dependen de $u$ son $D_z$ y $D_\mu$, en el último bloque de filas; los demás son constantes y se cancelan al restar:
+\[
+J_N(u) - J_N(u') =
+\begin{pmatrix}
+\mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{0} \\
+\mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{0} \\
+\mathbf{0} & \mathbf{0} & \mathbf{0} & \mathbf{0} \\
+\mathbf{0} & \mathbf{0} & D_{z - z'} & D_{\mu - \mu'}
+\end{pmatrix},
+\]
+con $D_{z-z'} = \operatorname{diag}(z - z')$ y $D_{\mu-\mu'} = \operatorname{diag}(\mu - \mu')$. La norma matricial $\|\cdot\|_\infty$ es el máximo de las sumas por fila de los valores absolutos. Las tres primeras filas de bloques son nulas, y la fila~$i$ del último bloque tiene solo dos entradas no nulas, $z_i - z_i'$ y $\mu_i - \mu_i'$. Por tanto,
+\[
+\|J_N(u) - J_N(u')\|_\infty = \max_i \left( |z_i - z_i'| + |\mu_i - \mu_i'| \right) \le 2\,\|u - u'\|_\infty ,
+\]
+pues cada sumando es una componente de $u - u'$. Como en dimensión finita todas las normas son equivalentes, $J_N$ también es Lipschitz continuo respecto de cualquier otra norma, con otra constante.
+\end{proof}
+
+\begin{corollary}[Convergencia local de Newton para $N$]\label{cor:newton_N}
+Sea $\tau > 0$ fijo y sea $u^* = (x^*,\lambda^*,\mu^*,z^*)$ una raíz de $N$ con $\mu^* > \mathbf{0}_p$ y $z^* > \mathbf{0}_p$. Si el punto inicial está suficientemente cerca de $u^*$, el método de Newton aplicado a $N(u) = \mathbf{0}$ converge Q-cuadráticamente a $u^*$.
+\end{corollary}
+
+\begin{proof}
+Ya vimos que $N$ es continuamente diferenciable. Como $\mu^* > \mathbf{0}_p$ y $z^* > \mathbf{0}_p$, el Lema~\ref{lem:JN_nonsingular} garantiza que $J_N(u^*)$ es no singular, y por el Lema~\ref{lem:JN_lipschitz}, $J_N$ es Lipschitz continuo en todo $\mathbb{R}^s$, en particular cerca de $u^*$. El Teorema~\ref{thm:newton_local} da la conclusión.
+\end{proof}
+
+La hipótesis $\mu^* > \mathbf{0}_p$, $z^* > \mathbf{0}_p$ no es restrictiva: el método trabaja en la región $\mu, z > \mathbf{0}_p$, y en la raíz $\mu_i^* z_i^* = \tau > 0$, así que ninguna componente se anula.
+
+\section{Demostraciones}\label{app:demostraciones}
+
+% ---------------------------------------------------------------------------
+% NO SE IMPRIME. Demostración del Lema~\ref{lem:espectral}, guardada por si acaso.
+% El lema se cita a Golub--Van Loan \S2.4 en su propio enunciado (main.tex).
+%
+% \begin{proof}[Demostración del Lema~\ref{lem:espectral}]
+% (i) Como $A$ es simétrica, admite la descomposición espectral $A = Q\Lambda Q^T$ con
+% $Q$ ortogonal, de donde $A^T A = Q\Lambda^2 Q^T$; por tanto
+% $\sigma_l = \sqrt{\lambda_l^2} = |\lambda_l|$, y la expresión de $\kappa_2$ resulta de
+% $\kappa_2(A) = \sigma_{\max}/\sigma_{\min}$. (ii) Por el teorema de Eckart--Young, la
+% matriz singular más cercana a $A$ en norma $2$ se encuentra a distancia
+% $\sigma_{\min}(A)$ \cite[Teorema~2.4.8]{GolubVanLoan2013}.
+% \end{proof}
+%
+% (ii) con demostración completa, por si se decide incluirla:
+%   ($\le$) Sea $B = A - \sigma_N u_N v_N^T$. Entonces $B v_N = A v_N - \sigma_N u_N
+%   = \sigma_N u_N - \sigma_N u_N = \mathbf{0}$, de modo que $B$ es singular, y
+%   $\|A - B\|_2 = \sigma_N = \sigma_{\min}(A)$.
+%   ($\ge$) Sea $B$ singular cualquiera y $x \neq 0$ con $Bx = \mathbf{0}$,
+%   $\|x\|_2 = 1$. Entonces
+%     $\|A-B\|_2 \ge \|(A-B)x\|_2 = \|Ax\|_2 \ge \sigma_{\min}(A)$,
+%   donde la última desigualdad sale de $A = U\Sigma V^T$:
+%     $\|Ax\|_2 = \|\Sigma V^T x\|_2 \ge \sigma_{\min}\|V^T x\|_2 = \sigma_{\min}\|x\|_2$.
+%   Dividiendo entre $\|A\|_2 = \sigma_{\max}(A)$ se obtiene (ii).
+% ---------------------------------------------------------------------------
+
+\begin{proof}[Demostración del Lema~\ref{lem:K_nonsingular} (Sección~\ref{sec:reduccion})]
+Basta probar que el sistema homogéneo $K\,(\delta_x,\delta_\lambda,\,D_\mu^{-1}\delta_\mu)^T = \mathbf{0}$
+admite únicamente la solución trivial; nótese que el vector de incógnitas es
+$(\delta_x,\delta_\lambda,\,D_\mu^{-1}\delta_\mu)$, conforme a \eqref{eq:KKT_reduced}.
+Al expandir por bloques, los factores $D_\mu$ que aparecen en la primera y tercera filas
+actúan sobre la tercera incógnita $D_\mu^{-1}\delta_\mu$, de modo que
+$D_\mu (D_\mu^{-1}\delta_\mu) = \delta_\mu$. Multiplicando además la segunda y tercera
+filas por $-1$, el sistema equivale a
+\begin{align}
+Q\,\delta_x - A^T \delta_\lambda - F^T \delta_\mu &= \mathbf{0}_n, \label{eq:K1}\\
+A\,\delta_x &= \mathbf{0}_m, \label{eq:K2}\\
+D_\mu F\,\delta_x + D_z\, \delta_\mu &= \mathbf{0}_p. \label{eq:K3}
+\end{align}
+
+Multipliquemos \eqref{eq:K1} por $\delta_x^T$ por la izquierda:
+\[
+\delta_x^T Q\,\delta_x - \delta_x^T A^T \delta_\lambda - \delta_x^T F^T \delta_\mu = 0 ,
+\]
+es decir,
+\begin{equation}
+\delta_x^T Q\,\delta_x - {\underbrace{(A\,\delta_x)}_{\mathclap{=\,\mathbf{0}_m \text{ por } \eqref{eq:K2}}}}^{T} \delta_\lambda - (F\,\delta_x)^T \delta_\mu = 0 .
+\label{eq:K_escalar}
+\end{equation}
+
+Ahora tornemos nuestra atención a la ecuación \eqref{eq:K3} y despejemos de ahí
+$F\,\delta_x$. Como $\mu > \mathbf{0}_p$, la matriz $D_\mu$ es invertible; multiplicando
+por $D_\mu^{-1}$ y aislando el término $F\,\delta_x$ tenemos que
+$F\,\delta_x = -D_\mu^{-1} D_z\,\delta_\mu$. Transponiendo y multiplicando por
+$\delta_\mu$ por la derecha,
+\[
+(F\,\delta_x)^T \delta_\mu = -\,\delta_\mu^T D_z D_\mu^{-1}\,\delta_\mu ,
+\]
+recordando que las matrices diagonales son conmutativas en el producto de matrices.
+
+Sustituyendo lo inmediato anterior en \eqref{eq:K_escalar}, el segundo término desaparece y el tercero se
+convierte en el anterior, de modo que
+\begin{equation}
+\delta_x^T Q\,\delta_x \;+\; \underbrace{\delta_\mu^T D_z D_\mu^{-1}\,\delta_\mu}_{=\,-(F\,\delta_x)^T \delta_\mu} \;=\; 0 .
+\label{eq:K_energia}
+\end{equation}
+Ahora bien, ambos sumandos son no negativos: el primero porque $Q \succ 0$, y el segundo
+porque $D_z D_\mu^{-1} = \operatorname{diag}\!\left(\frac{z_i}{\mu_i}\right)$ tiene todas
+sus entradas positivas al ser $\mu > \mathbf{0}_p$ y $z > \mathbf{0}_p$. Una suma de dos
+cantidades no negativas solo es cero si ambas lo son, de modo que
+$\delta_x^T Q\,\delta_x = 0$ y $\delta_\mu^T D_z D_\mu^{-1}\,\delta_\mu = 0$; y como ambas
+matrices son definidas positivas, concluimos que $\delta_x = \mathbf{0}_n$ y
+$\delta_\mu = \mathbf{0}_p$.
+
+Por último, esto nos permite reducir \eqref{eq:K1} a $A^T \delta_\lambda = \mathbf{0}_n$. Puesto que
+$\operatorname{rank}(A) = m$, las columnas de $A^T$ son linealmente independientes, así
+que $\delta_\lambda = \mathbf{0}_m$. Por lo tanto la única solución del sistema homogéneo
+es la trivial y $K$ es no singular.
+\end{proof}
+
+\emph{\textbf{Observación (el caso $z_i = 0$).}}
+Supongamos que $z_i = 0$ para un único índice $i$, con $\mu_i > 0$ y el resto de las
+componentes de $z$ positivas. La demostración anterior se adapta así. El coeficiente
+$\frac{z_i}{\mu_i}$ que acompaña a $\delta_{\mu,i}^2$ en \eqref{eq:K_energia} se anula,
+de modo que dicha ecuación ya no obliga a que $\delta_{\mu,i} = 0$; sí sigue dando
+$\delta_x = \mathbf{0}_n$ y $\delta_{\mu,j} = 0$ para todo $j \neq i$. Con esto,
+\eqref{eq:K1} se reduce a
+\[
+A^T \delta_\lambda + F_i^T\,\delta_{\mu,i} = \mathbf{0}_n ,
+\]
+que solo admite la solución trivial cuando las filas de $A$ junto con $F_i$ son
+linealmente independientes. Bajo esa hipótesis, $K$ con $z_i = 0$ es no singular.
+
+\emph{\textbf{Observación (el caso $\mu_i = 0$).}}
+Supongamos ahora que $\mu_i = 0$ para un único índice $i$, con $z_i > 0$. Lo que pasa aquí es que $D_\mu$ deja de ser invertible y no puede
+despejarse $F\,\delta_x$ de \eqref{eq:K3}. Además, como
+$\mu_i$ multiplica a toda la fila y a toda la columna $n+m+i$ de $K$, al anularse ambas
+quedan nulas, de modo que $e_{n+m+i}$ es una solución no trivial del sistema homogéneo.
+Por tanto, $K$ con $\mu_i = 0$ es singular.
+
+Ambos límites se describen en el cuerpo del texto, en la
+Sección~\ref{subsec:casos_mu_z}.
+
+\section{Problemas de NETLIB con \texorpdfstring{$b = 0$}{b = 0}}\label{app:netlib_b0}
+
+Con la formulación de Montiel ($Ax = 0$), en la mayoría de los problemas la solución es $x^* = 0$. El valor óptimo que reporta Clarabel es prácticamente cero y no hay ninguna restricción inactiva. En esos casos todas las restricciones $x_i \ge 0$ son activas, así que no hay ninguna $\mu_i \to 0$ que eliminar, y nuestra heurística, correctamente, no elimina ninguna. Solo RECIPE y GROW7 tienen restricciones inactivas, porque en ellos el~$b$ original ya es cero, así que el problema es el mismo que en la Tabla~\ref{tab:netlib}. La Tabla~\ref{tab:netlib_b0} muestra los problemas que alcanzamos a resolver con esta formulación.
+
+\begin{table}[H]
+\centering
+\caption{Problemas de NETLIB con $b = 0$: restricciones inactivas según Clarabel y restricciones eliminadas por la heurística.}
+\label{tab:netlib_b0}
+\small
+\begin{tabular}{l r r r r r r}
+\toprule
+Problema & $n$ & $m$ & $f^*$ (Clarabel) & Inactivas & Eliminadas & Errores \\
+\midrule
+AFIRO    &   51 &  27 & $9.6\times10^{-9}$  &   0 &   0 & 0 \\
+BLEND    &  114 &  74 & $3.3\times10^{-10}$ &   0 &   0 & 0 \\
+SCAGR7   &  185 & 129 & $3.4\times10^{-9}$  &   0 &   0 & 0 \\
+STOCFOR1 &  165 & 117 & $5.0\times10^{-10}$ &   0 &   0 & 0 \\
+SHARE2B  &  162 &  96 & $-1.7\times10^{-10}$ &  0 &   0 & 0 \\
+SCTAP1   &  660 & 300 & $7.2\times10^{-10}$ &   0 &   0 & 0 \\
+SCSD1    &  760 &  77 & $3.6\times10^{-10}$ &   0 &   0 & 0 \\
+SCSD6    & 1350 & 147 & $1.3\times10^{-9}$  &   0 &   0 & 0 \\
+RECIPE   &  204 &  91 & $-3{.}05$           & 89 &  89 & 0 \\
+GROW7    &  301 & 140 & $-44{.}2$           & 213 & 205 & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+Inactivas: restricciones con $\mu_i \to 0$ ($z_i^*/\mu_i^* > 100$) según la solución de Clarabel. Errores: restricciones eliminadas que según Clarabel son activas ($z_i^*/\mu_i^* < \frac{1}{100}$).
+\end{table}
+
+\section{Resultados completos de NETLIB}\label{app:netlib_completa}
+
+La Tabla~\ref{tab:netlib_completa} muestra la detección, el número de condición de $K$ y $\widehat{K}$ y la norma KKT final para cada problema de NETLIB.
+
+% TABLE NETLIB completa (movida desde benchmark_tables.tex)
+\begin{sidewaystable}
+\centering
+\caption{Problemas de NETLIB: detección, condicionamiento y norma KKT con $K$ y $\widehat{K}$.}
+\label{tab:netlib_completa}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{l r r r r r r r r r r r}
+\toprule
+ & & & & & & & \multicolumn{2}{c}{Al converger} & \multicolumn{2}{c}{Tras 5 iteraciones adicionales} & \\
+\cmidrule(lr){8-9} \cmidrule(lr){10-11}
+Problema & $n$ & $m$ & \begin{tabular}[b]{@{}c@{}}Eliminadas/\\$\mu\to0$\end{tabular} & \% & Inciertas & Errores & $\kappa_1(K)$ & $\kappa_1(\widehat{K})$ & $\kappa_1(K)$ & $\kappa_1(\widehat{K})$ & $\|\text{KKT}\|_\infty$ ($\widehat{K}$, +5) \\
+\midrule
+AFIRO & 51 & 27 & 39/39 & 100\% & 0 & 0 & $3.6\times10^{10}$ & $1.5\times10^{4}$ & $3.6\times10^{20}$ & $1.5\times10^{4}$ & $5.7\times10^{-14}$ \\
+BLEND & 114 & 74 & 82/81 & 100\% & 1 & 0 & $1.4\times10^{17}$ & $1.4\times10^{17}$ & $3.8\times10^{27}$ & $9.6\times10^{23}$ & $2.1\times10^{-13}$ \\
+FIT1D & 1049 & 24 & 303/301 & 100\% & 2 & 0 & $4.4\times10^{17}$ & $1.2\times10^{11}$ & $1.6\times10^{22}$ & $1.3\times10^{12}$ & $1.2\times10^{-10}$ \\
+FIT1P & 1677 & 627 & 833/833 & 100\% & 0 & 0 & $3.6\times10^{14}$ & $1.1\times10^{12}$ & $3.3\times10^{24}$ & $1.1\times10^{22}$ & $2.6\times10^{-10}$ \\
+GROW7 & 301 & 140 & 205/213 & 96\% & 0 & 0 & $1.2\times10^{9}$ & $1.2\times10^{9}$ & $6.3\times10^{15}$ & $2.3\times10^{15}$ & $7.5\times10^{-10}$ \\
+GROW15 & 645 & 300 & 476/500 & 95\% & 0 & 0 & $5.8\times10^{8}$ & $5.8\times10^{8}$ & $4.5\times10^{15}$ & $3.3\times10^{15}$ & $1.1\times10^{-13}$ \\
+GROW22 & 946 & 440 & 689/741 & 93\% & 0 & 0 & $2.0\times10^{7}$ & $1.9\times10^{7}$ & $1.1\times10^{14}$ & $5.3\times10^{13}$ & $8.3\times10^{-10}$ \\
+KB2 & 68 & 43 & 18/38 & 47\% & 0 & 0 & $5.3\times10^{10}$ & $5.3\times10^{10}$ & $5.8\times10^{17}$ & $6.6\times10^{17}$ & $4.0\times10^{-12}$ \\
+RECIPE & 204 & 91 & 89/89 & 100\% & 0 & 0 & $2.0\times10^{13}$ & $3.6\times10^{10}$ & $2.1\times10^{16}$ & $3.5\times10^{13}$ & $3.8\times10^{-10}$ \\
+SCAGR7 & 185 & 129 & 0/156 & 0\% & 0 & 0 & $5.6\times10^{14}$ & --- & $5.6\times10^{24}$ & --- & $5.1\times10^{-12}$ \\
+SCSD1 & 760 & 77 & 50/52 & 96\% & 0 & 0 & $8.9\times10^{11}$ & $5.3\times10^{11}$ & $2.6\times10^{17}$ & $2.3\times10^{17}$ & $5.8\times10^{-10}$ \\
+SCSD6 & 1350 & 147 & 157/157 & 100\% & 0 & 0 & $2.2\times10^{13}$ & $2.2\times10^{13}$ & $1.5\times10^{18}$ & $9.8\times10^{17}$ & $3.1\times10^{-10}$ \\
+SCSD8 & 2750 & 397 & 823/827 & 99\% & 0 & 0 & $5.8\times10^{10}$ & $5.4\times10^{10}$ & $2.9\times10^{18}$ & $7.5\times10^{17}$ & $9.2\times10^{-11}$ \\
+SCTAP1 & 660 & 300 & 401/400 & 100\% & 1 & 0 & $2.8\times10^{19}$ & $3.3\times10^{19}$ & $6.3\times10^{22}$ & $4.2\times10^{27}$ & $1.5\times10^{-10}$ \\
+SCTAP2 & 2500 & 1090 & 1570/1567 & 100\% & 3 & 0 & $7.9\times10^{15}$ & $7.9\times10^{15}$ & $6.5\times10^{29}$ & $1.7\times10^{28}$ & $6.0\times10^{-13}$ \\
+SCTAP3 & 3340 & 1480 & 2177/2178 & 99\% & 1 & 0 & $1.8\times10^{16}$ & $1.8\times10^{16}$ & $1.1\times10^{23}$ & $7.0\times10^{23}$ & $2.1\times10^{-11}$ \\
+SHARE2B & 162 & 96 & 106/108 & 98\% & 0 & 0 & $2.0\times10^{14}$ & $4.7\times10^{10}$ & $3.1\times10^{23}$ & $4.7\times10^{20}$ & $5.2\times10^{-12}$ \\
+STAIR & 614 & 356 & 402/399 & 100\% & 3 & 0 & $2.4\times10^{18}$ & $2.4\times10^{18}$ & $8.9\times10^{32}$ & $1.5\times10^{29}$ & $9.1\times10^{-13}$ \\
+STOCFOR1 & 165 & 117 & 110/104 & 100\% & 6 & 0 & $3.9\times10^{13}$ & $3.9\times10^{13}$ & $3.1\times10^{23}$ & $3.2\times10^{22}$ & $9.1\times10^{-13}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+$\mu\to0$, Inciertas y Errores como en la Tabla~\ref{tab:netlib}. $p = n$ en todos los problemas. ---: no se eliminó ninguna restricción, así que $\widehat{K} = K$.\\
+Al converger: matriz en el último iterado del IPM con~$K$. Tras 5 iteraciones adicionales: matriz en el punto final.
+\end{sidewaystable}
+
+
+\section{Números de condición en norma 2}\label{app:kappa2}
+
+La Tabla~\ref{tab:kappa2} muestra $\kappa_2$ para las mismas matrices que reportamos con~$\kappa_1$ en las Tablas~\ref{tab:conditioning} y~\ref{tab:netlib_completa}.
+
+\begin{table}[H]
+\centering
+\caption{$\kappa_2(K)$ y $\kappa_2(\widehat{K})$ al converger y tras 5~iteraciones adicionales.}
+\label{tab:kappa2}
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{l r r r r}
+\toprule
+ & \multicolumn{2}{c}{Al converger} & \multicolumn{2}{c}{Tras 5 iteraciones adicionales} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Problema & $\kappa_2(K)$ & $\kappa_2(\widehat{K})$ & $\kappa_2(K)$ & $\kappa_2(\widehat{K})$ \\
+\midrule
+TAME & $2.0\times10^{9}$ & $2.8\times10^{0}$ & $2.0\times10^{19}$ & $2.8\times10^{0}$ \\
+HS21 & $3.5\times10^{8}$ & $6.4\times10^{1}$ & $3.4\times10^{18}$ & $6.4\times10^{1}$ \\
+HS35 & $2.6\times10^{9}$ & $3.9\times10^{1}$ & $2.2\times10^{19}$ & $3.9\times10^{1}$ \\
+HS53 & $1.4\times10^{9}$ & $4.1\times10^{1}$ & $1.4\times10^{19}$ & $4.1\times10^{1}$ \\
+DUAL1 & $1.5\times10^{13}$ & $7.1\times10^{11}$ & $6.4\times10^{20}$ & $4.3\times10^{19}$ \\
+DUAL2 & $1.5\times10^{14}$ & $4.4\times10^{11}$ & $8.3\times10^{22}$ & $2.2\times10^{19}$ \\
+DUAL3 & $3.2\times10^{13}$ & $6.1\times10^{11}$ & $2.4\times10^{19}$ & $7.8\times10^{17}$ \\
+DUAL4 & $3.4\times10^{15}$ & $5.8\times10^{9}$ & $5.3\times10^{20}$ & $7.9\times10^{16}$ \\
+QPCBLEND & $8.0\times10^{10}$ & $8.0\times10^{10}$ & $2.1\times10^{16}$ & $1.5\times10^{17}$ \\
+\midrule
+AFIRO & $3.6\times10^{10}$ & $7.4\times10^{3}$ & $2.2\times10^{21}$ & $7.4\times10^{3}$ \\
+BLEND & $2.2\times10^{17}$ & $4.2\times10^{16}$ & $1.1\times10^{21}$ & $7.4\times10^{16}$ \\
+FIT1D & $2.4\times10^{16}$ & $6.5\times10^{9}$ & $1.9\times10^{21}$ & $6.6\times10^{10}$ \\
+FIT1P & $2.4\times10^{14}$ & $7.5\times10^{11}$ & $2.3\times10^{26}$ & $5.8\times10^{19}$ \\
+GROW7 & $7.9\times10^{8}$ & $7.9\times10^{8}$ & $1.1\times10^{17}$ & $1.9\times10^{15}$ \\
+GROW15 & $3.9\times10^{8}$ & $3.9\times10^{8}$ & $1.1\times10^{16}$ & $3.5\times10^{15}$ \\
+GROW22 & $1.4\times10^{7}$ & $1.3\times10^{7}$ & $8.3\times10^{13}$ & $4.1\times10^{13}$ \\
+KB2 & $2.8\times10^{10}$ & $2.8\times10^{10}$ & $3.5\times10^{17}$ & $2.8\times10^{17}$ \\
+RECIPE & $9.4\times10^{12}$ & $6.1\times10^{9}$ & $9.8\times10^{15}$ & $6.2\times10^{12}$ \\
+SCAGR7 & $5.5\times10^{14}$ & --- & $5.1\times10^{21}$ & --- \\
+SCSD1 & $2.1\times10^{11}$ & $4.3\times10^{10}$ & $2.5\times10^{18}$ & $2.4\times10^{17}$ \\
+SCSD6 & $3.2\times10^{12}$ & $2.1\times10^{12}$ & $3.4\times10^{18}$ & $1.7\times10^{17}$ \\
+SCSD8 & $5.5\times10^{10}$ & $2.7\times10^{10}$ & $8.0\times10^{19}$ & $3.5\times10^{15}$ \\
+SCTAP1 & $5.9\times10^{18}$ & $5.5\times10^{19}$ & $3.5\times10^{19}$ & $2.0\times10^{17}$ \\
+SCTAP2 & $6.1\times10^{15}$ & $8.1\times10^{15}$ & $1.6\times10^{21}$ & $4.3\times10^{18}$ \\
+SCTAP3 & $1.3\times10^{16}$ & $1.3\times10^{16}$ & $7.3\times10^{21}$ & $3.1\times10^{19}$ \\
+SHARE2B & $1.9\times10^{14}$ & $4.3\times10^{10}$ & $2.8\times10^{23}$ & $4.3\times10^{19}$ \\
+STAIR & $2.1\times10^{18}$ & $9.6\times10^{17}$ & $1.2\times10^{24}$ & $2.6\times10^{20}$ \\
+STOCFOR1 & $1.9\times10^{13}$ & $1.9\times10^{13}$ & $8.3\times10^{21}$ & $8.8\times10^{19}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+$\kappa_2 = \frac{\max_l |\lambda_l|}{\min_l |\lambda_l|}$, calculado con los valores propios de cada matriz, que es simétrica. ---: no se eliminó ninguna restricción, así que $\widehat{K} = K$. Los valores mayores que $10^{16}$ no son confiables (Sección~\ref{sec:paso3}).
+\end{table}
+
+
+\section{Criterios que fallan en la última iteración}\label{app:culpables}
+
+La Tabla~\ref{tab:culpables} muestra, para las restricciones con $\mu_i \to 0$ que no marcamos, qué criterios fallan en la última iteración del IPM, problema por problema.
+
+\begin{sidewaystable}
+\centering
+\caption{Restricciones con $\mu_i \to 0$ que no marcamos y criterios que fallan en la última iteración.}
+\label{tab:culpables}
+\footnotesize
+\begin{tabular}{l r r r r r r r}
+\toprule
+ & & & \multicolumn{5}{c}{Criterio que falla} \\
+\cmidrule(lr){4-8}
+ & No & Sin confirmar & (1) & (2) & (3) & (4) & (5) \\
+Problema & marcadas & por la ventana & $\frac{\Delta z_i}{z_i} > -0.03$ & $\frac{\mu_i^{(k)}}{\mu_i^{(k-1)}} < 0.8$ & $\mu_i z_i \le 10^{-5}$ & $\mu_i^{(k)} < \mu_i^{(k-1)}$ & $\mu_i < z_i$ \\
+\midrule
+DUAL1    &   7 &   3 &  4 &  0 & 0 & 0 &  0 \\
+DUAL2    &   3 &   2 &  1 &  0 & 0 & 0 &  0 \\
+DUAL3    &   3 &   3 &  0 &  0 & 0 & 0 &  0 \\
+QPCBLEND &  17 &   9 &  2 &  0 & 0 & 0 &  6 \\
+\midrule
+GROW7 & 8 & 8 & 0 & 0 & 0 & 0 & 0 \\
+GROW15 & 24 & 9 & 14 & 0 & 0 & 0 & 4 \\
+GROW22 & 52 & 15 & 34 & 2 & 0 & 1 & 7 \\
+KB2 & 20 & 7 & 4 & 1 & 0 & 1 & 9 \\
+SCAGR7 & 156 & 156 & 0 & 0 & 0 & 0 & 0 \\
+SCSD1 & 2 & 2 & 0 & 0 & 0 & 0 & 0 \\
+SHARE2B & 2 & 2 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+No marcadas: restricciones con $\mu_i \to 0$ que la heurística no marca. Sin confirmar por la ventana: de ellas, las que cumplen los cinco criterios, pero solo en la última iteración, así que la ventana no alcanza a confirmarlas; el resto falla al menos un criterio, indicado en las columnas (1)--(5), que pueden sumar más de lo esperado porque una restricción puede fallar varios a la vez. No aparecen los problemas en los que se marcan todas, ni SCTAP2, SCTAP3 y SCSD8.
+\end{sidewaystable}
+
+
+
+\section{Los tres precondicionadores de Montiel}\label{app:montiel_precond}
+
+Montiel~\cite{MontielGonzalez2023} propone tres precondicionadores para MINRES. En la Tabla~\ref{tab:montiel_kappa} reportamos solo el de Rees y Greif (A, Sección~3.3.3 de su tesis). Los otros dos (B y C, Secciones~3.3.4 y~3.3.5) pertenecen a una familia simétrica definida positiva, con $\alpha = 1$ y $\alpha = -1$. La Tabla~\ref{tab:montiel_abc} compara los tres en los mismos problemas. Con los tres, $\kappa_1(K_M)$ es del mismo orden y su código se detiene en los mismos cinco problemas de NETLIB (BLEND, KB2, SCAGR7, SHARE2B y STOCFOR1). La diferencia está en el costo, pues con el de Rees y Greif MINRES necesita menos iteraciones.
+
+
+\begin{table}[H]
+\centering
+\caption{Resultados del código de Montiel con sus tres precondicionadores.}
+\label{tab:montiel_abc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l ccc ccc rrr}
+\toprule
+ & \multicolumn{3}{c}{$\kappa_1(K_M)$} & \multicolumn{3}{c}{Norma KKT final} & \multicolumn{3}{c}{MINRES} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+Problema & A & B & C & A & B & C & A & B & C \\
+\midrule
+TAME & $10^{1}$ & $10^{1}$ & $10^{1}$ & $6\times10^{-7}$ & $6\times10^{-7}$ & $6\times10^{-7}$ & 2.0 & 2.0 & 2.0 \\
+HS53 & $10^{2}$ & $10^{2}$ & $10^{2}$ & $7\times10^{-7}$ & $7\times10^{-7}$ & $7\times10^{-7}$ & 4.0 & 7.0 & 7.0 \\
+DUAL1 & $10^{3}$ & $10^{3}$ & $10^{3}$ & $9\times10^{-7}$ & $9\times10^{-7}$ & $9\times10^{-7}$ & 2.0 & 3.0 & 2.8 \\
+DUAL2 & $10^{3}$ & $10^{3}$ & $10^{3}$ & $6\times10^{-7}$ & $6\times10^{-7}$ & $6\times10^{-7}$ & 2.0 & 3.0 & 2.9 \\
+DUAL3 & $10^{4}$ & $10^{4}$ & $10^{4}$ & $6\times10^{-7}$ & $6\times10^{-7}$ & $6\times10^{-7}$ & 2.0 & 3.0 & 2.8 \\
+DUAL4 & $10^{5}$ & $10^{5}$ & $10^{5}$ & $8\times10^{-7}$ & $8\times10^{-7}$ & $8\times10^{-7}$ & 2.0 & 3.0 & 2.8 \\
+AFIRO & $10^{15}$ & $10^{15}$ & $10^{15}$ & $6\times10^{-8}$ & $5\times10^{-8}$ & $8\times10^{-8}$ & 3.6 & 6.4 & 6.3 \\
+BLEND & $10^{16}$ & $10^{16}$ & $10^{16}$ & $9\times10^{-4}$ & $2\times10^{-4}$ & $1\times10^{-3}$ & 36.6 & 54.9 & 57.1 \\
+GROW7 & $10^{9}$ & $10^{9}$ & $10^{9}$ & $6\times10^{-7}$ & $6\times10^{-7}$ & $3\times10^{-7}$ & 6.3 & 16.0 & 12.0 \\
+KB2 & $10^{16}$ & $10^{16}$ & $10^{16}$ & $8\times10^{-6}$ & $5\times10^{-5}$ & $2\times10^{-5}$ & 45.3 & 81.5 & 77.5 \\
+RECIPE & $10^{14}$ & $10^{15}$ & $10^{15}$ & $9\times10^{-7}$ & $3\times10^{-8}$ & $7\times10^{-7}$ & 61.1 & 86.7 & 84.5 \\
+SCAGR7 & $10^{16}$ & $10^{16}$ & $10^{16}$ & $3\times10^{1}$ & $3\times10^{0}$ & $9\times10^{1}$ & 8.0 & 12.6 & 12.9 \\
+SHARE2B & $10^{16}$ & $10^{16}$ & $10^{16}$ & $8\times10^{-3}$ & $7\times10^{-3}$ & $8\times10^{-3}$ & 47.9 & 72.2 & 66.0 \\
+STOCFOR1 & $10^{16}$ & $10^{16}$ & $10^{16}$ & $9\times10^{-3}$ & $1\times10^{-2}$ & $9\times10^{-3}$ & 35.7 & 62.4 & 52.6 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+$\kappa_1(K_M)$: orden de magnitud al terminar su código, estimado con \texttt{rcond} de MATLAB. MINRES: iteraciones promedio por cada iteración del IPM. No incluimos HS21, HS35 ni QPCBLEND (véase la Tabla~\ref{tab:montiel_kappa}).
+\end{table}
+
+\section{Código de cada tabla y figura}\label{app:codigo}
+
+Todo el código está en la carpeta \texttt{codigo} del repositorio \url{https://github.com/fginebraz/thesis_int_point}. Los programas \texttt{mm\_qp\_problems.py} e \texttt{ipm\_khat.py} y el archivo \texttt{answer\_key.json} están en \texttt{codigo}, el programa \texttt{make\_figures.py} está en \texttt{codigo/benchmark/figures} y los demás están en \texttt{codigo/benchmark/experiments}. La Tabla~\ref{tab:codigo} indica qué programa genera cada resultado y en qué archivo quedan los datos.
+
+\begin{table}[H]
+\centering
+\caption{Programa y archivo de resultados de cada tabla y figura.}
+\label{tab:codigo}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l l l}
+\toprule
+Resultado & Programa & Archivo de resultados \\
+\midrule
+Tabla~\ref{tab:benchmark_problems} & \texttt{mm\_qp\_problems.py} & \texttt{answer\_key.json} \\
+Tabla~\ref{tab:clarabel_oracle} & \texttt{mm\_qp\_problems.py} & \texttt{answer\_key.json} \\
+Tabla~\ref{tab:clarabel_classification} & \texttt{ratio\_ipm\_vs\_clarabel.py} & \texttt{ratio\_ipm\_vs\_clarabel.json} \\
+Tabla~\ref{tab:ipm_detection} & \texttt{ratio\_ipm\_vs\_clarabel.py} & \texttt{ratio\_ipm\_vs\_clarabel.json} \\
+Tabla~\ref{tab:conditioning} & \texttt{kappa1\_vs\_kappa2.py} & \texttt{kappa1\_vs\_kappa2.json} \\
+Tabla~\ref{tab:f_K_vs_Khat} & \texttt{ipm\_khat.py} & \texttt{ipm\_khat.txt} \\
+Tabla~\ref{tab:netlib} & \texttt{netlib\_official.py} & \texttt{netlib\_official.json} \\
+Tabla~\ref{tab:tiempos} & \texttt{tiempos\_K\_vs\_Khat.py} & \texttt{tiempos\_K\_vs\_Khat.json} \\
+Tabla~\ref{tab:montiel_kappa} & \texttt{kappa1\_vs\_kappa2.py}$^{a}$ & \texttt{kappa1\_vs\_kappa2.json} \\
+Tablas~\ref{tab:ablacion}--\ref{tab:unico_criterio} & \texttt{tablas\_criterios.py}$^{b}$ & \texttt{criterios\_ablacion.json},\\ & & \texttt{criterios\_por\_iteracion/} \\
+Tabla~\ref{tab:netlib_b0} & \texttt{netlib\_b0.py} & \texttt{netlib\_b0.json} \\
+Tabla~\ref{tab:netlib_completa} & \texttt{netlib\_official.py} & \texttt{netlib\_official.json} \\
+Tabla~\ref{tab:kappa2} & \texttt{kappa1\_vs\_kappa2.py} & \texttt{kappa1\_vs\_kappa2.json} \\
+Tabla~\ref{tab:culpables} & \texttt{criterios\_ablacion.py} & \texttt{criterios\_ablacion.json} \\
+Tabla~\ref{tab:montiel_abc} & Código de Montiel$^{a}$ & --- \\
+\midrule
+Figura~\ref{fig:ratio_separation} & \texttt{make\_figures.py} & \texttt{ratio\_ipm\_vs\_clarabel.json} \\
+Figuras~\ref{fig:tres_casos}--\ref{fig:eigenvalues} & \texttt{make\_figures.py} & Corre el IPM \\
+Figura~\ref{fig:ratio_netlib} & \texttt{make\_figures.py} & \texttt{netlib\_cocientes.json}$^{c}$ \\
+Figura~\ref{fig:kappa_netlib} & \texttt{make\_figures.py} & \texttt{netlib\_official.json} \\
+\midrule
+Sección~\ref{sec:construccion} & \texttt{iteraciones\_extra.py} & \texttt{iteraciones\_extra.txt} \\
+Sección~\ref{sec:paso2} & \texttt{falsos\_positivos.py} & \texttt{falsos\_positivos.json} \\
+Sección~\ref{sec:analisis_criterios} (ventana) & \texttt{ventana.py} & \texttt{ventana.json} \\
+Sección~\ref{sec:analisis_criterios} (umbrales) & \texttt{umbrales\_sweep.py} & \texttt{umbrales\_sweep.json} \\
+Capítulo~\ref{sec:discusion} & \texttt{eliminar\_durante.py} & \texttt{eliminar\_durante.json} \\
+Capítulo~\ref{sec:discusion} & \texttt{deteccion\_continua.py} & \texttt{deteccion\_continua.json} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+\footnotesize
+$^{a}$ Las columnas de Montiel salen de su código en MATLAB~\cite{MontielGonzalez2023}, que ejecutamos sin modificarlo. Ese código no está incluido en el repositorio. $^{b}$ A partir de los resultados de \texttt{criterios\_ablacion.py} y \texttt{criterios\_por\_iteracion.py}. $^{c}$ Generado por \texttt{netlib\_cocientes.py}.
+\end{table}

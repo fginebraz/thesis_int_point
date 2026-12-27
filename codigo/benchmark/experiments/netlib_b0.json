@@ -1,0 +1,112 @@
+[
+ {
+  "name": "AFIRO",
+  "n": 51,
+  "m": 27,
+  "f_clarabel": 9.601620778139892e-09,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "BLEND",
+  "n": 114,
+  "m": 74,
+  "f_clarabel": 3.326068601590859e-10,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "SCAGR7",
+  "n": 185,
+  "m": 129,
+  "f_clarabel": 3.3937353366840387e-09,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "STOCFOR1",
+  "n": 165,
+  "m": 117,
+  "f_clarabel": 5.028938199500669e-10,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "SHARE2B",
+  "n": 162,
+  "m": 96,
+  "f_clarabel": -1.7281603672081446e-10,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "SCTAP1",
+  "n": 660,
+  "m": 300,
+  "f_clarabel": 7.229162539083905e-10,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "SCSD1",
+  "n": 760,
+  "m": 77,
+  "f_clarabel": 3.5662998692607674e-10,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "SCSD6",
+  "n": 1350,
+  "m": 147,
+  "f_clarabel": 1.2591436514322808e-09,
+  "n_mu0": 0,
+  "n_amb_total": 0,
+  "n_removed": 0,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "RECIPE",
+  "n": 204,
+  "m": 91,
+  "f_clarabel": -3.045769780723935,
+  "n_mu0": 89,
+  "n_amb_total": 53,
+  "n_removed": 89,
+  "n_err": 0,
+  "n_amb": 0
+ },
+ {
+  "name": "GROW7",
+  "n": 301,
+  "m": 140,
+  "f_clarabel": -44.1800394737153,
+  "n_mu0": 213,
+  "n_amb_total": 3,
+  "n_removed": 205,
+  "n_err": 0,
+  "n_amb": 0
+ }
+]
